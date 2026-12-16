@@ -39,6 +39,8 @@ export {
 // Models
 export type {
   ApiRecord,
+  BoxWrap,
+  BoxWrapCatalog,
   Bundle,
   Card,
   Category,
@@ -64,6 +66,7 @@ export { DeliveryConfirmation, QRCodeLocation, ZoneType } from "./models.js";
 
 // Parsers (for advanced usage)
 export {
+  parseBoxWrap,
   parseBundle,
   parseCard,
   parseCategory,

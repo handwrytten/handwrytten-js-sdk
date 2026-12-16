@@ -6,6 +6,7 @@ export { FontsResource } from "./fonts.js";
 export { GiftCardsResource } from "./gift-cards.js";
 export { InsertsResource } from "./inserts.js";
 export { BundlesResource } from "./bundles.js";
+export { BoxWrapsResource } from "./box-wraps.js";
 export { QRCodesResource } from "./qr-codes.js";
 export type { CreateQRCodeOptions } from "./qr-codes.js";
 export { AddressBookResource } from "./address-book.js";

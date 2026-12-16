@@ -37,6 +37,7 @@ import {
   AddressBookResource,
   AuthResource,
   BasketResource,
+  BoxWrapsResource,
   BundlesResource,
   CardsResource,
   CustomCardsResource,
@@ -74,6 +75,7 @@ export class Handwrytten {
   readonly giftCards: GiftCardsResource;
   readonly inserts: InsertsResource;
   readonly bundles: BundlesResource;
+  readonly boxWraps: BoxWrapsResource;
   readonly qrCodes: QRCodesResource;
   readonly addressBook: AddressBookResource;
   readonly basket: BasketResource;
@@ -110,6 +112,7 @@ export class Handwrytten {
     this.giftCards = new GiftCardsResource(this._http);
     this.inserts = new InsertsResource(this._http);
     this.bundles = new BundlesResource(this._http);
+    this.boxWraps = new BoxWrapsResource(this._http);
     this.qrCodes = new QRCodesResource(this._http);
     this.addressBook = new AddressBookResource(this._http);
     this.basket = new BasketResource(this._http);

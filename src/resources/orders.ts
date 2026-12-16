@@ -34,6 +34,11 @@ export interface SendOrderOptions {
    * combined with `insertId` or `denominationId`.
    */
   bundleId?: number;
+  /**
+   * Wrap for the gift box, from `client.boxWraps.list()`. Requires `bundleId`;
+   * omitted, the gift box's default wrap is used.
+   */
+  boxWrapId?: number;
   creditCardId?: number;
   couponCode?: string;
   dateSend?: string;
@@ -91,6 +96,11 @@ export interface SendSingleOrderOptions {
    * combined with `insertId` or `denominationId`.
    */
   bundleId?: number;
+  /**
+   * Wrap for the gift box, from `client.boxWraps.list()`. Requires `bundleId`;
+   * omitted, the gift box's default wrap is used.
+   */
+  boxWrapId?: number;
   creditCardId?: number;
   couponCode?: string;
   dateSend?: string;
@@ -150,6 +160,7 @@ export class OrdersResource {
       denominationId,
       insertId,
       bundleId,
+      boxWrapId,
       creditCardId,
       couponCode,
       dateSend,
@@ -265,6 +276,7 @@ export class OrdersResource {
     if (denominationId != null) placeOptions.denominationId = denominationId;
     if (insertId != null) placeOptions.insertId = insertId;
     if (bundleId != null) placeOptions.bundleId = bundleId;
+    if (boxWrapId != null) placeOptions.boxWrapId = boxWrapId;
     if (dateSend != null) placeOptions.dateSend = dateSend;
     if (deliveryConfirmation != null) placeOptions.deliveryConfirmation = deliveryConfirmation;
     if (stampOptionId != null) placeOptions.stampOptionId = stampOptionId;
@@ -312,6 +324,7 @@ export class OrdersResource {
       denominationId,
       insertId,
       bundleId,
+      boxWrapId,
       creditCardId,
       couponCode,
       dateSend,
@@ -349,6 +362,7 @@ export class OrdersResource {
     if (denominationId != null) body.denomination_id = denominationId;
     if (insertId != null) body.insert_id = insertId;
     if (bundleId != null) body.bundle_id = bundleId;
+    if (boxWrapId != null) body.box_wrap_id = boxWrapId;
     if (creditCardId != null) body.credit_card_id = creditCardId;
     if (couponCode != null) body.couponCode = couponCode;
     if (dateSend != null) body.date_send = dateSend;
