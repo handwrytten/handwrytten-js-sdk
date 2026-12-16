@@ -219,6 +219,42 @@ export function parseBundle(data: ApiRecord): Bundle {
 }
 
 // ---------------------------------------------------------------------------
+// Box wrap (gift box wrapping)
+// ---------------------------------------------------------------------------
+
+/**
+ * A wrap a gift box can ship in. Pass the `id` with a `bundleId` listed in
+ * `bundleIds` to `orders.send()` / `basket.addOrder()` as `boxWrapId`.
+ */
+export interface BoxWrap {
+  id: number;
+  name: string;
+  description?: string;
+  previewUrl?: string;
+  /** Gift box IDs this wrap can be used with. */
+  bundleIds: number[];
+  raw: ApiRecord;
+}
+
+/** Result of `boxWraps.list()`. */
+export interface BoxWrapCatalog {
+  wraps: BoxWrap[];
+  /** Gift box ID → wrap ID used when an order omits `boxWrapId`. */
+  defaults: Record<number, number>;
+}
+
+export function parseBoxWrap(data: ApiRecord): BoxWrap {
+  return {
+    id: Number(data.id ?? 0),
+    name: (data.name as string) ?? "",
+    description: (data.description as string) || undefined,
+    previewUrl: (data.preview_url as string) || undefined,
+    bundleIds: ((data.bundle_ids ?? []) as unknown[]).map(Number),
+    raw: data,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // QR Code
 // ---------------------------------------------------------------------------
 

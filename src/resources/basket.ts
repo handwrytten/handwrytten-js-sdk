@@ -33,6 +33,11 @@ export interface AddOrderOptions {
    * combined with `insertId` or `denominationId`.
    */
   bundleId?: number;
+  /**
+   * Wrap for the gift box, from `client.boxWraps.list()`. Requires `bundleId`;
+   * omitted, the gift box's default wrap is used.
+   */
+  boxWrapId?: number;
   signatureId?: number;
   signature2Id?: number;
   dateSend?: string;
@@ -100,6 +105,7 @@ export class BasketResource {
       denominationId,
       insertId,
       bundleId,
+      boxWrapId,
       signatureId,
       signature2Id,
       dateSend,
@@ -161,6 +167,7 @@ export class BasketResource {
     if (denominationId != null) body.denomination_id = denominationId;
     if (insertId != null) body.insert_id = insertId;
     if (bundleId != null) body.bundle_id = bundleId;
+    if (boxWrapId != null) body.box_wrap_id = boxWrapId;
     if (signatureId != null) body.signature_id = signatureId;
     if (signature2Id != null) body.signature2_id = signature2Id;
     if (dateSend != null) body.date_send = dateSend;

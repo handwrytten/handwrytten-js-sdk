@@ -94,6 +94,24 @@ describe("cross-SDK regression fixtures", () => {
       deliveryCost: 9.5, imageUrl: "https://example.com/box.png", raw: fixture.bundle });
   });
 
+  it.each([undefined, 3])("box wraps for bundle %s", async bundleId => {
+    const { client, calls } = setup([fixture.box_wraps]);
+    const { wraps, defaults } = await client.boxWraps.list({ bundleId });
+    const url = new URL(calls[0].url);
+    expect(url.pathname + url.search).toBe(bundleId ? "/v2/box-wraps?bundle_id=3" : "/v2/box-wraps");
+    expect(wraps).toEqual([{ id: 5, name: "Holiday", description: "Red and gold",
+      previewUrl: "https://example.com/holiday.png", bundleIds: [3], raw: fixture.box_wraps.wraps[0] }]);
+    expect(defaults).toEqual({ 3: 5 });
+  });
+
+  it("sends the box wrap in single-step orders", async () => {
+    const { client, calls } = setup([{}]);
+    await client.orders.sendSingle({ cardId: "100", fontLabel: "David", message: "Hi",
+      recipient: { firstName: "Jane", lastName: "Doe", street1: "123 Main", city: "Phoenix", state: "AZ", zip: "85001" },
+      bundleId: 3, boxWrapId: 5 });
+    expect(calls[0].parsedBody).toMatchObject({ bundle_id: 3, box_wrap_id: 5 });
+  });
+
   it.each([false, true, 0, 1, 2])("delivery confirmation %s", async value => {
     const { client, calls } = setup([{}]);
     await client.basket.addOrder({ cardId: "100", deliveryConfirmation: value });
@@ -104,7 +122,7 @@ describe("cross-SDK regression fixtures", () => {
     const { client, calls } = setup([{}, {}]);
     await client.orders.send({ cardId: "100", font: "hwDavid", recipient: [1, 2], sender: 99,
       message: "Hello", wishes: "Best", deliveryConfirmation: 2, stampOptionId: 2,
-      bundleId: 3 });
+      bundleId: 3, boxWrapId: 5 });
     expect(calls[0].parsedBody).toEqual(fixture.saved_order);
   });
 

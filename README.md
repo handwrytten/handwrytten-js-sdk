@@ -352,6 +352,19 @@ await client.orders.send({
   bundleId: bundles[0].id,
   recipient: { /* ... */ },
 });
+
+// List the wraps a gift box can ship in, and pick one (omit boxWrapId to use
+// the gift box's default wrap)
+const { wraps, defaults } = await client.boxWraps.list({ bundleId: bundles[0].id });
+console.log(`Default wrap: ${defaults[bundles[0].id]}`);
+await client.orders.send({
+  cardId: "12345",
+  font: "hwDavid",
+  message: "Happy holidays!",
+  bundleId: bundles[0].id,
+  boxWrapId: wraps[0].id,
+  recipient: { /* ... */ },
+});
 ```
 
 ### QR Codes
@@ -553,6 +566,7 @@ try {
 | `client.giftCards` | `list()` |
 | `client.inserts` | `list({ includeHistorical })` |
 | `client.bundles` | `list()` |
+| `client.boxWraps` | `list({ bundleId })` |
 | `client.qrCodes` | `list()`, `create()`, `delete()`, `frames()` |
 | `client.addressBook` | `listRecipients()`, `addRecipient()`, `updateRecipient()`, `deleteRecipient()`, `listSenders()`, `addSender()`, `deleteSender()`, `countries()`, `states(country)` |
 | `client.orders` | `send()`, `sendSingle()`, `get(id)`, `list()`, `listPastBaskets()` |
