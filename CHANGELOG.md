@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-16
+
 ### Added
 
 - **Box wraps**: `client.boxWraps.list({ bundleId })` returns the wraps your gift boxes can ship in, from `GET /box-wraps`. The result is `{ wraps, defaults }`: `wraps` are `BoxWrap` objects (`id`, `name`, `description`, `previewUrl`, `bundleIds`), and `defaults` maps each gift box ID to the wrap used when you don't pick one. `BoxWrap`, `BoxWrapCatalog` and `parseBoxWrap()` are exported from the package.
